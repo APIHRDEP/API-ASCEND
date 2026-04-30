@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora ASCEND Hub</title>
+  <style>
+    :root{
+      --aurora-plum:#734b5c;
+      --aurora-gold:#9a7a41;
+      --aurora-beige:#c7b589;
+      --aurora-light:#f5f2f4;
+      --text:#2b2230;
+      --muted:#5f5663;
+      --navy:#0b1430;
+      --card-shadow:0 8px 20px rgba(20,20,20,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Segoe UI, Arial, sans-serif;
+      color:var(--text);
+      background:#fff;
+    }
+    .page{max-width:1280px;margin:0 auto;background:#fff}
+    .hero{
+      position:relative;
+      min-height:290px;
+      border-radius:0;
+      overflow:hidden;
+      background:
+        linear-gradient(rgba(115,75,92,.68), rgba(115,75,92,.68)),
+        url('YOUR_BANNER_IMAGE_URL_HERE') center/cover no-repeat;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      padding:48px 64px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:140px 1fr auto;
+      gap:28px;
+      align-items:center;
+      width:100%;
+    }
+    .hero-logo{
+      width:110px;height:110px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,.08);backdrop-filter:blur(2px);
+      border:1px solid rgba(255,255,255,.14);
+      font-weight:700;font-size:16px;text-align:center;padding:14px;
+    }
+    .hero-copy h1{
+      margin:0 0 10px;
+      font-size:54px;
+      line-height:1.02;
+      font-weight:700;
+    }
+    .hero-copy p{
+      margin:0;
+      max-width:760px;
+      font-size:22px;
+      line-height:1.35;
+    }
+    .entity-logos{
+      display:flex;gap:28px;align-items:center;justify-content:flex-end;
+      flex-wrap:wrap;
+      font-weight:700;font-size:20px;opacity:.95;
+    }
+    .welcome{
+      display:flex;align-items:center;gap:16px;
+      padding:26px 34px;
+      border-bottom:1px solid #ece8ee;
+    }
+    .welcome .icon{
+      width:44px;height:44px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      background:#eef1f5;color:var(--navy);font-size:20px;
+      flex:0 0 44px;
+    }
+    .welcome p{
+      margin:0;
+      font-size:22px;
+      line-height:1.5;
+      color:#2f2935;
+    }
+    .section{
+      padding:28px 24px 10px;
+    }
+    .section h2{
+      margin:0 0 18px;
+      color:#16285c;
+      font-size:40px;
+      line-height:1.1;
+      position:relative;
+      display:inline-block;
+      padding-bottom:10px;
+    }
+    .section h2:after{
+      content:"";
+      position:absolute;left:0;bottom:0;width:54px;height:4px;
+      background:#315bcb;border-radius:4px;
+    }
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .card{
+      border-radius:var(--radius);
+      padding:24px 24px 22px;
+      box-shadow:var(--card-shadow);
+      min-height:288px;
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.04);
+    }
+    .card-top{
+      display:flex;align-items:flex-start;gap:18px;
+      margin-bottom:14px;
+    }
+    .icon-badge{
+      width:72px;height:72px;border-radius:50%;
+      background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.08);
+      display:flex;align-items:center;justify-content:center;
+      font-size:34px;flex:0 0 72px;
+    }
+    .card h3{
+      margin:0;
+      font-size:28px;line-height:1.15;
+    }
+    .card p{
+      margin:8px 0 0;
+      font-size:17px;line-height:1.6;color:#3b3640;
+      max-width:86%;
+    }
+    .watermark{
+      position:absolute;
+      right:18px;bottom:18px;
+      font-size:84px;
+      line-height:1;
+      opacity:.18;
+      user-select:none;
+      pointer-events:none;
+    }
+    .actions{
+      margin-top:20px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      text-decoration:none;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:600;font-size:16px;
+      background:#fff;color:var(--text);
+      border:1.5px solid currentColor;
+    }
+    .news{background:#f2eef4}
+    .news h3,.news .btn,.news .icon-badge{color:#5a1f4f}
+    .news .watermark{color:#9f7eb1}
+    .events{background:#f4f0e8}
+    .events h3,.events .btn,.events .icon-badge{color:#9a6b17}
+    .events .watermark{color:#cbb98d}
+    .academy{background:#efedf3}
+    .academy h3,.academy .btn,.academy .icon-badge{color:#56234f}
+    .academy .watermark{color:#ad9bc3}
+    .policies{background:#f6f1e8}
+    .policies h3,.policies .btn,.policies .icon-badge{color:#9a6b17}
+    .policies .watermark{color:#d8c8a3}
+    .forms{background:#f2efec}
+    .forms h3,.forms .btn,.forms .icon-badge{color:#8f774c}
+    .forms .watermark{color:#d1c6af}
+    .services{background:#f4ecef}
+    .services h3,.services .btn,.services .icon-badge{color:#7c2448}
+    .services .watermark{color:#caa6b5}
+    .footer-values{
+      margin-top:26px;
+      background:#081634;
+      color:#fff;
+      padding:22px 28px;
+    }
+    .values{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:18px;
+    }
+    .value{
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .value .vicon{
+      font-size:26px;line-height:1;opacity:.95;flex:0 0 auto;
+    }
+    .value strong{
+      display:block;
+      font-size:17px;
+      margin-bottom:4px;
+    }
+    .value span{
+      display:block;
+      font-size:13px;
+      line-height:1.35;
+      color:rgba(255,255,255,.88);
+    }
+    @media (max-width: 1100px){
+      .hero-grid{grid-template-columns:100px 1fr}
+      .entity-logos{grid-column:1 / -1;justify-content:flex-start;padding-top:10px}
+      .cards{grid-template-columns:1fr}
+      .values{grid-template-columns:1fr 1fr}
+      .hero-copy h1{font-size:42px}
+      .hero-copy p{font-size:18px}
+      .welcome p{font-size:18px}
+      .section h2{font-size:32px}
+    }
+    @media (max-width: 640px){
+      .hero{padding:28px 22px}
+      .hero-grid{grid-template-columns:1fr}
+      .hero-logo{width:86px;height:86px}
+      .hero-copy h1{font-size:34px}
+      .hero-copy p{font-size:16px}
+      .welcome{padding:18px}
+      .values{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-logo">AURORA<br>LOGO</div>
+        <div class="hero-copy">
+          <h1>Aurora ASCEND Hub</h1>
+          <p>The official HR platform for policies, announcements, employee services, engagement, and development.</p>
+        </div>
+        <div class="entity-logos">
+          <span>GG</span>
+          <span>ACCUREX</span>
+          <span>AMWAJ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <div class="icon">👥</div>
+      <p>Welcome to the Aurora ASCEND Hub, your central HR platform for policies, announcements, employee services, events, and learning resources.</p>
+    </section>
+
+    <section class="section">
+      <h2>Main Sections</h2>
+      <div class="cards">
+        <article class="card news">
+          <div class="card-top">
+            <div class="icon-badge">📣</div>
+            <h3>HR News &amp; Circulars</h3>
+          </div>
+          <p>Stay updated with the latest HR announcements, policy circulations, and important notices.</p>
+          <div class="actions"><a class="btn" href="YOUR_HR_NEWS_LINK">Open Section <span>›</span></a></div>
+          <div class="watermark">📣</div>
+        </article>
+
+        <article class="card events">
+          <div class="card-top">
+            <div class="icon-badge">🗓️</div>
+            <h3>Events &amp; Engagement</h3>
+          </div>
+          <p>Explore upcoming events, employee activities, celebrations, and internal engagement initiatives.</p>
+          <div class="actions"><a class="btn" href="YOUR_EVENTS_LINK">Open Section <span>›</span></a></div>
+          <div class="watermark">🗓️</div>
+        </article>
+
+        <article class="card academy">
+          <div class="card-top">
+            <div class="icon-badge">🎓</div>
+            <h3>ASCEND Academy</h3>
+          </div>
+          <p>Access learning resources, training schedules, leadership development, and onboarding materials.</p>
+          <div class="actions"><a class="btn" href="YOUR_ACADEMY_LINK">Open Section <span>›</span></a></div>
+          <div class="watermark">📖</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Employee Resources</h2>
+      <div class="cards">
+        <article class="card policies">
+          <div class="card-top">
+            <div class="icon-badge">📄</div>
+            <h3>Policies &amp; Handbook</h3>
+          </div>
+          <p>View and download company policies, HR guidelines, and employee handbook.</p>
+          <div class="actions"><a class="btn" href="YOUR_POLICIES_LINK">Open Library <span>›</span></a></div>
+          <div class="watermark">📄</div>
+        </article>
+
+        <article class="card forms">
+          <div class="card-top">
+            <div class="icon-badge">📝</div>
+            <h3>HR Forms &amp; Templates</h3>
+          </div>
+          <p>Access and download HR forms, templates, and standard documents.</p>
+          <div class="actions"><a class="btn" href="YOUR_FORMS_LINK">Open Library <span>›</span></a></div>
+          <div class="watermark">📝</div>
+        </article>
+
+        <article class="card services">
+          <div class="card-top">
+            <div class="icon-badge">🤝</div>
+            <h3>Employee Services</h3>
+          </div>
+          <p>Find essential employee services, support, and useful workplace resources.</p>
+          <div class="actions"><a class="btn" href="YOUR_SERVICES_LINK">Open Section <span>›</span></a></div>
+          <div class="watermark">👥</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="footer-values">
+      <div class="values">
+        <div class="value"><div class="vicon">🛡️</div><div><strong>Transparent</strong><span>We operate with honesty and integrity</span></div></div>
+        <div class="value"><div class="vicon">👥</div><div><strong>Inclusive</strong><span>We respect diversity and embrace everyone</span></div></div>
+        <div class="value"><div class="vicon">🎯</div><div><strong>Accountable</strong><span>We take ownership and deliver results</span></div></div>
+        <div class="value"><div class="vicon">📈</div><div><strong>Empowered</strong><span>We support growth and continuous learning</span></div></div>
+        <div class="value"><div class="vicon">🤝</div><div><strong>Together</strong><span>We achieve more as one team</span></div></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
